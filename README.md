@@ -13,16 +13,11 @@ To test, run:
 1. docker ps 
 2. docker exec redis redis-cli ping 
 3. curl http://localhost:5000
-4. curl http://localhost:5000 
-(repeat as many times as you'd like)
-5. docker exec redis redis-cli GET visits" 
-(displays visit count)
-6. docker rm -f redis 
-(removes redis container)
-7. docker ps 
-(verify redis was removed)
-8. terraform apply 
-(recreate redis)
+4. curl http://localhost:5000   #repeat as many times as you'd like
+5. docker exec redis redis-cli GET visits   #displays visit count
+6. docker rm -f redis   #removes redis container
+7. docker ps   #verify redis was removed
+8. terraform apply   #recreate redis
 9. docker exec redis redis-cli GET visits
 10. curl http://localhost:5000
 
@@ -48,5 +43,4 @@ To trigger the workflow, make and push a change using the following commands in 
 2. git commit -m "Update Project"
 3. git push origin main
 
-The Actions tab on GitHub monitors the workflow execution. To run the self-hosted runner, use: ./run.sh
-
+The Actions tab on GitHub monitors the workflow execution. To run your self-hosted runner, use: ./run.sh in its directory.
