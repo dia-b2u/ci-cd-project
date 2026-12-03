@@ -43,5 +43,10 @@ jobs:
       - name: Terraform Plan
         run: terraform plan -input=false -out=tfplan
 
+      - name: Clean up existing Docker resources
+        run: |
+          docker rm -f my-nginx-1 my-nginx-2 redis flask-app || true
+          docker network rm usf-app-net || true
+
       - name: Terraform Apply
         run: terraform apply -input=false -auto-approve tfplan
